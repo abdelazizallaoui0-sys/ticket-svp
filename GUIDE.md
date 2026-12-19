@@ -6,9 +6,20 @@ Chaîne TikTok @ticketsvp, en français. Metricool : blogId 9049915, fuseau Euro
 - 2 vidéos par semaine au maximum : lundi et jeudi à 18 h 30.
 - Économiser les tokens : pas de reels à regarder, pas de navigateur, pas de refonte du code. Une seule planche d'images à regarder par lot.
 - Ne jamais refaire deux fois la même graine, et changer de thème à chaque vidéo (`nuit`, `foret`, `brique`, `violet`).
-- Alterner les formats `defi` et `defi2`. Au plus une idée nouvelle par lot, simple et originale : YouTube et TikTok pénalisent les contenus répétitifs. Aucun personnage, logo ou marque connus.
+- Alterner les formats `defi` et `defi2`. Les plateformes pénalisent les contenus répétitifs : si les vues baissent, proposer un nouveau format en brouillon. Aucun personnage, logo ou marque connus.
 - Chaque vidéo donne au début la réponse du dernier défi (`--prev`, 34 caractères environ au maximum).
 - Aucune fausse statistique (« 99 % échouent ») ni promesse.
+
+## Ce qui sort sans demander à Aziz
+Accord donné par Aziz le 19 décembre 2026, pour les deux formats qu'il a vus : `defi` (ticket) et `defi2` (métro), avec d'autres graines et thèmes. Titres et légendes fixes, seul le numéro change :
+- `defi` : titre « Où est le ticket ? », légende « Défi n° N. Tu l'as suivi jusqu'au bout ? Donne ton numéro 👇 #defi #illusion #concentration »
+- `defi2` : titre « Un seul métro roule à l'envers », légende « Défi n° N. Un seul roule à l'envers. Tu as 15 secondes ⏱️ #defi #observation #metro »
+
+Les deux premiers défis comptent comme n° 1 et n° 2 : le prochain est le n° 3.
+
+Tout le reste (nouveau format, épisode de Gaspard, autre légende, réponse à un commentaire ou à un message) reste en brouillon tant qu'Aziz ne l'a pas vu et accepté.
+
+Contrôles avant programmation : le script affiche une REPONSE sans erreur, la planche est propre, la vidéo dure 20 ou 25,5 s, le lien public marche, la réponse du défi précédent est exacte d'après `journal.json`. Au moindre doute, ne pas programmer.
 
 ## Fabriquer
 Outils : `pip install --break-system-packages playwright numpy scipy soundfile`, ffmpeg, ImageMagick, Chrome.
