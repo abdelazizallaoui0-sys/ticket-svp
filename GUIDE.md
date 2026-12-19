@@ -22,16 +22,16 @@ Tout le reste (nouveau format, épisode de Gaspard, autre légende, réponse à 
 
 Contrôles avant programmation : le script affiche une REPONSE sans erreur, la planche est propre, la vidéo dure 20 ou 25,5 s, le lien public marche, la réponse du défi précédent est exacte d'après `journal.json`. Au moindre doute, ne pas programmer.
 
-## Fabriquer
-Outils : `pip install --break-system-packages playwright numpy scipy soundfile`, ffmpeg, ImageMagick, Chrome.
+## Fabriquer un lot (la méthode normale)
+Outils : `pip install --break-system-packages playwright numpy scipy soundfile` (ffmpeg, ImageMagick et Chrome sont déjà là).
 
-    cd studio
-    python3 fabriquer.py defi  ../videos/AAAA-MM-JJ_ticket.mp4 --graine 500 --theme foret --prev "Dernier défi : c'était F3"
-    python3 fabriquer.py defi2 ../videos/AAAA-MM-JJ_metro.mp4  --graine 77  --theme brique --prev "Dernier défi : c'était la 6"
+    cd studio && python3 lot.py
 
-Le script vérifie et affiche la REPONSE. Elle va dans `journal.json`, jamais dans la légende.
-`--apercu` ne crée que la planche d'images. Une vidéo prend environ 30 secondes.
-Épisode de Gaspard : modèle `ep1` dans `scenes.js` ; il faut écrire une nouvelle scène et de nouvelles voix (Piper, voix `fr_FR-siwis-medium`, hauteur x1,12 pour Gaspard et x0,76 pour Bruno). Seulement si Aziz le demande ou si les épisodes marchent mieux que les défis.
+Une seule commande, environ 30 secondes par vidéo (à lancer avec un délai de 10 minutes). Elle choisit les dates, les mélanges et les couleurs, vérifie les réponses, fabrique les vidéos, met à jour `journal.json`, enlève les vieilles vidéos et affiche le texte exact de chaque publication Metricool. Ne pas recalculer à la main. `--essai` montre le plan sans rien fabriquer.
+Ensuite, regarder `/tmp/lot.jpg` une seule fois.
+
+Une vidéo à part : `python3 fabriquer.py defi ../videos/x.mp4 --graine 500 --theme foret --prev "Dernier défi : c'était F3"`.
+Épisode de Gaspard : modèle `ep1` dans `scenes.js`, seulement si Aziz le demande (voix Piper `fr_FR-siwis-medium`, hauteur x1,12 pour Gaspard, x0,76 pour Bruno).
 
 ## Envoyer
 1. Mettre à jour `journal.json`, valider et envoyer sur la branche `videos`.
