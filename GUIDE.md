@@ -3,7 +3,8 @@
 Chaîne TikTok @ticketsvp, en français. Metricool : blogId 9049915, fuseau Europe/Paris. Branche Git : `videos`.
 
 ## Règles
-- 2 vidéos par semaine au maximum : lundi et jeudi à 18 h 30.
+- 3 vidéos par semaine au maximum : lundi, mercredi et samedi à 18 h 30. Pas plus de 20 par mois (offre gratuite de Metricool).
+- La vraie date de sortie est dans `journal.json`, pas dans le nom du fichier.
 - Économiser les tokens : pas de reels à regarder, pas de navigateur, pas de refonte du code. Une seule planche d'images à regarder par lot.
 - Ne jamais refaire deux fois la même graine, et changer de thème à chaque vidéo (`nuit`, `foret`, `brique`, `violet`).
 - Alterner les formats `defi` et `defi2`. Les plateformes pénalisent les contenus répétitifs : si les vues baissent, proposer un nouveau format en brouillon. Aucun personnage, logo ou marque connus.
