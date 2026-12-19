@@ -10,7 +10,7 @@ function caps(c,t){const S=[['g1','CONTRÔLE\nDES TICKETS !'],['g2','MONSIEUR ?'
   for(const [id,txt,a=0,b=9] of S){const v=V[id],s=v.t+a-.04,e=v.t+Math.min(b,v.d+.35);if(t>=s&&t<e)sousTitre(c,txt,id==='b2'?1500:1470,(t-s)/.16,id==='g4'?100:116,id[0]==='b'?'#ffd9a0':'#fff',id==='g3'?1:null)}}
 function ep1(c,t){
   if(t<2.3){const x=lerp(40,560,t/2.3);cam(c,x+60,1010,1.5,()=>{decor(c,t,-900,1500);barre(c,-120);barre(c,480);gaspard(c,x,GY,1,{walk:t*11,mouth:gv(t),smile:1,look:[.6,0],arm:'up',blink:blinkAt(t,1.6)})});
-    const k=back(seg(t,.0,.25))*(1-eo(seg(t,2.05,2.3)));c.save();c.translate(540,250);c.scale(k,k);RR(c,-400,-74,800,148,40,'#ffd23f',12);c.font='800 70px Baloo';c.textAlign='center';c.textBaseline='middle';c.fillStyle=OUT;c.fillText('HÉRISSON CONTRÔLEUR',0,8);c.restore()}
+    const k=back(seg(t,.0,.25))*(1-eo(seg(t,2.05,2.3)));c.save();c.translate(540,250);c.scale(k,k);RR(c,-400,-74,800,148,40,'#ffd23f',12);c.font='800 70px Baloo';c.textAlign='center';c.textBaseline='middle';c.fillStyle=OUT;c.fillText('HÉRISSON CONTRÔLEUR',0,8);c.restore();c.save();c.translate(62,0);bandeau(c,t,420,2.3);c.restore()}
   else if(t<6.75){const k=seg(t,2.3,3.0),x=lerp(380,GX,eo(k)),z=lerp(1,1.07,eio(seg(t,3,6.6)));
     const wind=seg(t,5.75,5.95)*(1-seg(t,6.45,6.7)),big=t>5.0;const br=big?lerp(0,1.9,eio(seg(t,5.0,5.7)))*(1-eio(seg(t,5.75,6.5))):ronfle(t);
     cam(c,995,990,z,()=>{decor(c,t,200,1800);
@@ -56,9 +56,9 @@ function capPos(i,t){let k=0;while(k<DEF.M.length&&t>=DEF.M[k].t+DEF.M[k].d)k++;
   // écart perpendiculaire et opposé : deux casquettes échangées ne se confondent jamais
   return[A[0]+dx*e+uy*o,A[1]+dy*e-ux*o,h]}
 const FIN=()=>DEF.pos[DEF.pos.length-1][TICKET0]+1;
-function defi(c,t){const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1c2a66');g.addColorStop(.36,'#16204d');g.addColorStop(.361,'#2a2350');g.addColorStop(1,'#171230');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+function defi(c,t){const g=c.createLinearGradient(0,0,0,1920);const th=TH[CFG.theme]||TH.nuit;g.addColorStop(0,th[0]);g.addColorStop(.36,th[1]);g.addColorStop(.361,th[2]);g.addColorStop(1,th[3]);c.fillStyle=g;c.fillRect(0,0,1080,1920);
   c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=4;for(let y=0;y<690;y+=86)for(let x=(y/86%2)*80-80;x<1080;x+=160)c.strokeRect(x,y,160,86);
-  const r=c.createRadialGradient(540,1080,60,540,1080,760);r.addColorStop(0,'rgba(120,110,230,.35)');r.addColorStop(1,'rgba(120,110,230,0)');c.fillStyle=r;c.fillRect(0,690,1080,1230);
+  const r=c.createRadialGradient(540,1080,60,540,1080,760);r.addColorStop(0,`rgba(${th[4]},.35)`);r.addColorStop(1,`rgba(${th[4]},0)`);c.fillStyle=r;c.fillRect(0,690,1080,1230);
   const end=DEF.end+.15,[tx,ty]=capPos(TICKET0,t),show=t<3.0;
   const lk=show||t<end?[clamp((tx-540)/330,-1,1),clamp((ty-620)/560,.15,1)]:[clamp((SLOT[FIN()-1][0]-540)/330,-1,1)*(t<end+1?1:0),t<end+1?.8:0];
   gaspard(c,500,742,.68,{look:lk,smile:1,blink:blinkAt(t,1.2,5.3,9.1,13.4,17.2,22.9),mouth:0,capDy:Math.sin(t*5)*2,arm:'down'});
@@ -69,6 +69,7 @@ function defi(c,t){const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'
   for(const [i,x,y,h] of it){const pr=lerp(.57,.64,(y-905)/464);const hb=i===TICKET0?up:0;if(hb<=.01)capF(c,x,y,pr)}
   if(up>.01){const [x,y]=SLOT[TICKET0];capF(c,x,y-up*165,.61)}
   if(t>end)for(let i=0;i<12;i++){const k=back(seg(t,end+i*.04,end+.22+i*.04));if(k<=0)continue;const [x,y]=SLOT[i];c.save();c.translate(x,y-50);c.scale(k,k);E(c,0,0,44,44,'#fff',8);c.font='800 58px Baloo';c.textAlign='center';c.textBaseline='middle';c.fillStyle=OUT;c.fillText(i+1,0,5);c.restore()}
+  bandeau(c,t,1500,2.8);
   // titres
   const title=t<3?['OÙ EST LE TICKET ?','Retiens bien la casquette']:t<end?['OÙ EST LE TICKET ?','Ne la quitte pas des yeux']:['QUEL NUMÉRO ?','Réponds en commentaire'];
   c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.font='800 106px Baloo';c.lineWidth=26;c.strokeStyle='#0d1130';c.strokeText(title[0],540,196);c.fillStyle='#ffd23f';c.fillText(title[0],540,190);c.font='800 60px Baloo';c.lineWidth=18;c.strokeText(title[1],540,296);c.fillStyle='#fff';c.fillText(title[1],540,292);
