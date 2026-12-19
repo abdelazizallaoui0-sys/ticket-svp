@@ -1,5 +1,69 @@
 [
- {"date":"2026-12-19 01:00","video":"defi_ticket.mp4","type":"defi","graine":null,"theme":"","reponse":"6","statut":"publiée à la main"},
- {"date":"2026-12-21 18:30","video":"defi_metro_v2.mp4","type":"defi2","graine":null,"theme":"","reponse":"F3","statut":"programmée"},
- {"date":"2026-12-23 18:30","video":"gaspard_episode_1_v2.mp4","type":"ep1","graine":null,"theme":"","reponse":null,"statut":"programmée"}
+ {
+  "date": "2026-12-19 01:00",
+  "video": "defi_ticket.mp4",
+  "type": "defi",
+  "graine": null,
+  "theme": "",
+  "reponse": "6",
+  "statut": "publiée à la main"
+ },
+ {
+  "date": "2026-12-21 18:30",
+  "video": "defi_metro_v2.mp4",
+  "type": "defi2",
+  "graine": null,
+  "theme": "",
+  "reponse": "F3",
+  "statut": "programmée"
+ },
+ {
+  "date": "2026-12-23 18:30",
+  "video": "gaspard_episode_1_v2.mp4",
+  "type": "ep1",
+  "graine": null,
+  "theme": "",
+  "reponse": null,
+  "statut": "programmée"
+ },
+ {
+  "date": "2026-12-28 18:30",
+  "video": "2026-12-28_ticket.mp4",
+  "type": "defi",
+  "numero": 3,
+  "graine": 1200,
+  "theme": "violet",
+  "reponse": "3",
+  "statut": "programmée"
+ },
+ {
+  "date": "2026-12-31 18:30",
+  "video": "2026-12-31_metro.mp4",
+  "type": "defi2",
+  "numero": 4,
+  "graine": 41,
+  "theme": "nuit",
+  "reponse": "D3",
+  "statut": "programmée"
+ },
+ {
+  "date": "2027-01-04 18:30",
+  "video": "2027-01-04_ticket.mp4",
+  "type": "defi",
+  "numero": 5,
+  "graine": 5400,
+  "theme": "brique",
+  "reponse": "2",
+  "statut": "programmée"
+ },
+ {
+  "date": "2027-01-07 18:30",
+  "video": "2027-01-07_metro.mp4",
+  "type": "defi2",
+  "numero": 6,
+  "graine": 88,
+  "theme": "foret",
+  "reponse": "C4",
+  "statut": "programmée"
+ }
 ]
